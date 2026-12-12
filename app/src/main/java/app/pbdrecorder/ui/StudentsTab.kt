@@ -63,6 +63,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun StudentsTab(classId: Long, snackbar: SnackbarHostState) {
     val students by rememberQuery(classId) { app.repo.students(classId) }
+    val list = students
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var addDialog by remember { mutableStateOf(false) }
@@ -121,7 +122,6 @@ fun StudentsTab(classId: Long, snackbar: SnackbarHostState) {
                 }
             }
         }
-        val list = students
         if (list != null && list.isEmpty()) {
             EmptyState("🧑‍🎓", "No students yet", "Tap “Add names” to type or paste names (one per line), or “Import” a CSV or Excel (.xlsx) file with a Name column.")
         }

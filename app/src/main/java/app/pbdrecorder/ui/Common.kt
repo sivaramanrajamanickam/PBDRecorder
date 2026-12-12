@@ -47,7 +47,8 @@ val app: PbdApp get() = PbdApp.instance
 @Composable
 fun <T> rememberQuery(vararg keys: Any?, block: suspend () -> T): State<T?> {
     val v by app.repo.version.collectAsState()
-    return produceState<T?>(null, *(arrayOf<Any?>(v) + keys)) { value = block() }
+    val all: Array<Any?> = listOf<Any?>(v, *keys).toTypedArray()
+    return produceState<T?>(null, *all) { value = block() }
 }
 
 private val isoFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
